@@ -1,8 +1,10 @@
-const CACHE_NAME = 'bareform90-pwa-v1';
+const CACHE_NAME = 'bareform90-pwa-v2.5.1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './data/exercises-db.js',
+  './js/custom-plan-builder.js',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-192.png',
