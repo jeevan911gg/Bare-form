@@ -1,10 +1,8 @@
-const CACHE_NAME = 'bareform90-pwa-v2.5.1';
+const CACHE_NAME = 'bareform90-pwa-v2.5.3-1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './data/exercises-db.js',
-  './js/custom-plan-builder.js',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-192.png',
@@ -56,8 +54,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          }
           return response;
         })
         .catch(() => caches.match('./index.html'))

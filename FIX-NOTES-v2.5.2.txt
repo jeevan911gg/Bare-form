@@ -1,0 +1,19 @@
+BareForm 90 v2.5.2 — Calendar-based 90-Day Challenge
+
+Built from the user-tested v2.5.1 Custom Tab Fix ZIP.
+
+Changes:
+- Added an explicit Start 90-Day Challenge action with a selectable start date (today or earlier).
+- Day 1 is the selected start date; elapsed challenge day is calculated from local calendar dates, not workout completions.
+- Rest days and missed workout days still advance the challenge calendar.
+- Progress grid marks actual completed workouts in green, current day in orange, elapsed uncompleted days in muted grey, and future days in the default dark style.
+- Workout totals and training streak calculations remain separate from challenge-day progression.
+- Existing v2.5.1 workout history, custom templates, profile, and settings are retained. Legacy programmeDays are not used to guess a challenge start date.
+- Workouts logged before the challenge starts remain in history but are not retroactively assigned to challenge days.
+- Manual workout corrections are mapped to their actual calendar challenge day when they fall within the challenge.
+- Service worker cache name updated to v2.5.2.
+
+Important migration behavior:
+If there is no saved challengeStartDate (as in v2.5.1), the app asks the user to start the challenge. It does not invent a start date from old workout records.
+
+Files retained: index.html, manifest.json, service-worker.js, data/exercises-db.js, js/custom-plan-builder.js, and all three icons.
